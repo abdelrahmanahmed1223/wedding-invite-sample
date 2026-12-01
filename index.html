@@ -50,6 +50,8 @@ footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;marg
 .petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .petals i{position:absolute;top:-20px;width:10px;height:14px;background:var(--gold2);border-radius:60% 0 60% 0;opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.mbtn{position:fixed;bottom:18px;left:18px;z-index:99;width:48px;height:48px;border-radius:50%;border:1.5px solid #c9a24b;background:rgba(255,248,235,.95);color:#8a6a1f;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+.mbtn.on{background:#c9a24b;color:#fff}
 </style>
 </head>
 <body>
@@ -128,6 +130,14 @@ footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;marg
   var p=document.getElementById('petals');
   for(var i=0;i<14;i++){var e=document.createElement('i');e.style.right=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*12)+'s';p.appendChild(e)}
   document.getElementById('rsvp').addEventListener('submit',function(ev){ev.preventDefault();this.style.display='none';document.getElementById('thanks').style.display='block'});
+})();
+</script>
+<audio id="bgm" src="5-music.mp3" loop preload="none"></audio>
+<button class="mbtn" id="mbtn" aria-label="تشغيل الموسيقى">&#9835;</button>
+<script>
+(function(){var a=document.getElementById('bgm'),b=document.getElementById('mbtn');
+function set(on){b.classList.toggle('on',on);b.innerHTML=on?'&#10073;&#10073;':'&#9835;';b.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى');}
+b.addEventListener('click',function(){if(a.paused){a.play().then(function(){set(true)}).catch(function(){});}else{a.pause();set(false);}});
 })();
 </script>
 </body>
